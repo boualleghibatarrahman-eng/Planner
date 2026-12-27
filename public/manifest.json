@@ -1,0 +1,16 @@
+{
+  "name": "HIBARRA SPACE 2027 Life Operating System",
+  "short_name": "HibarraSpace",
+  "description": "Personal digital sanctuary bridging computer science, Islamic reflection, and deep personal growth.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101A35",
+  "theme_color": "#345B9A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

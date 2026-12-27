@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #101A35;
+  --color-navy-dark: #0A0F20;
+  --color-navy-light: #202E54;
+  --color-royal: #345B9A;
+  --color-royal-light: #4A72B8;
+  --color-baby: #A9C9ED;
+  --color-baby-light: #D4E5FA;
+  --color-pink: #F3D6E2;
+  --color-pink-light: #F9EBF1;
+  --color-dustypink: #E8BFCF;
+  --color-lavender: #B8A9D9;
+  --color-lavender-light: #D9CEF0;
+  --color-softwhite: #F4F6FA;
+  --color-softwhite-dark: #E8ECEF;
+}
+
+body {
+  background-color: var(--color-softwhite);
+  color: var(--color-navy);
+  font-family: Inter, system-ui, -apple-system, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Twemoji Apple-style SVG emoji rendering for Windows & cross-platform consistency */
+img.emoji {
+  height: 1.1em;
+  width: 1.1em;
+  margin: 0 0.05em 0 0.1em;
+  vertical-align: -0.2em;
+  display: inline-block;
+}
+
+.dark body {
+  background-color: var(--color-navy-dark) !important;
+  color: var(--color-softwhite) !important;
+}
+
+.light body {
+  background-color: var(--color-softwhite) !important;
+  color: var(--color-navy) !important;
+}
+
+/* Page transition animation */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: fadeInSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Glassmorphism for dark mode & light mode dashboard cards */
+.dark .glass-card {
+  background: rgba(16, 26, 53, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(169, 201, 237, 0.15);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+/* Print styles for Weekly Review PDF export */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  aside, header, button {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #A9C9ED55;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A9C9ED;
+}
